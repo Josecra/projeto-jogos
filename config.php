@@ -124,7 +124,7 @@ function criaFormularioLogin($action){
                     type="password"
                     id="senha"
                     name="senha"
-                    class="form-control bg-input text-light border-secondary-subtle"
+                    class="form-control card bg-white p-2" data-bs-theme="light""
                     placeholder="••••••••"
                     required
                   />

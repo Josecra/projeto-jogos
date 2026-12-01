@@ -40,10 +40,9 @@ $resultado = mysqli_query($conn, $sql);
 return $resultado;
 }
 
-function editarUsuario($ID, $email, $senha, $conn){
-$sql = "UPDATE `usuario` SET `ID` = '$ID', `email` = '$email', `senha` = '$senha' WHERE `usuario`.`ID` = $ID";
-
-return mysqli_query($conn, $sql);
+function editarUsuario($id, $email, $senha, $conn){
+    $sql = "UPDATE `usuario` SET `email` = '$email', `senha` = '$senha' WHERE `usuario`.`ID` = $id";
+    return mysqli_query($conn, $sql);
 }
 
 function listarUsuarios($conn){
@@ -82,7 +81,7 @@ function listarUsuarios($conn){
                       <td>'.$dados['email'].'</td>
                       <td>'.md5($dados['senha']).'</td>
                       <td class="text-end text-nowrap">
-                        <a href="editar-usuario.php?id='.$dados['ID'].'" class="btn btn-sm btn-outline-warning me-1" title="Editar">
+                        <a href="form-edit-usuario.php?id='.$dados['ID'].'" class="btn btn-sm btn-outline-warning me-1" title="Editar">
                           <i class="bi bi-pencil-square"></i> Editar
                         </a>
                         <a href="deletar-usuario.php?id='.$dados['ID'].'" class="btn btn-sm btn-outline-danger" title="Deletar" onclick="return confirm(\'Tem certeza que deseja excluir este usuário?\');">
@@ -270,13 +269,14 @@ function criaFormularioEdicaoUsuario($idUsuario, $emailUsuario, $senhaUsuario) {
                     <span class="input-group-text bg-input border-secondary-subtle text-secondary-custom">
                       <i class="bi bi-hash"></i>
                     </span>
-                    <input type="hidden" name="ID" value="'.$idUsuario.'" />
                     <input
                       type="number"
                       id="id_usuario"
-                      name="'.$idUsuario.'"
+                      name="id"
                       class="form-control bg-input text-dark border-secondary-subtle"
                       placeholder="ID"
+                      value="'.$idUsuario.'"
+                      readonly
                       required
                     />
                   </div>
@@ -291,7 +291,7 @@ function criaFormularioEdicaoUsuario($idUsuario, $emailUsuario, $senhaUsuario) {
                     <input
                       type="email"
                       id="email"
-                      name="'.$emailUsuario.'"
+                      name="email"
                       class="form-control bg-input text-dark border-secondary-subtle"
                       placeholder="voce@exemplo.com"
                       value="'.$emailUsuario.'"

@@ -17,6 +17,5 @@ if (editarUsuario($id, $email, $senha, $conn)) {
     header("Location: listar-usuarios.php?tipo=0&mensagem=Erro durante a edição: " . mysqli_error($conn));
 }
 
-
 mysqli_close($conn);
 ?>

@@ -103,7 +103,7 @@ function listarPostagem($conn){
     }
 }
 
-function criaFormularioPostagem($idUsuario = "") {
+function criaFormularioPostagem() {
     return '<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -330,7 +330,7 @@ function criaFormularioPostagem($idUsuario = "") {
                 <button type="submit" class="btn btn-primary fw-semibold py-2">
                   Publicar Postagem <i class="bi bi-check-lg ms-1"></i>
                 </button>
-                <a href="listar-postagens.php" class="btn btn-outline-secondary text-dark btn-sm py-2">
+                <a href="perfil.php" class="btn btn-outline-secondary text-dark btn-sm py-2">
                   Cancelar
                 </a>
               </div>
