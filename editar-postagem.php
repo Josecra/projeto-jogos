@@ -16,9 +16,9 @@ $status = @$_POST['status'];
 $nota = @$_POST['nota'];
 $imagem = @$_POST['imagem'];
 $anotacoes = @$_POST['anotacoes'];
-$ID_Usuario = @$_SESSION['ID'];
+$ID_Usuario = @$_SESSION['id'];
 
 echo criarTopo($logado);
-
+echo criaFormularioEdicaoPostagem($titulo, $ano, $estudio, $plataforma, $status, $nota, $imagem, $anotacoes, $ID_Usuario, $conn);
 
 ?>

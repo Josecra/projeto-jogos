@@ -1,6 +1,7 @@
 <?php
 session_start();
 require('conexao.php');
+require('config.php');
 require('config-usuario.php');
 
 $email = $_POST['email'];

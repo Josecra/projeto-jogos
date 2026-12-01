@@ -2,7 +2,7 @@
 session_start();
 require('config.php');
 require('conexao.php');
-require('config.postagem.php');
+require('config-postagem.php');
 
 paginaRestrita(@$_SESSION["logado"], "login.php", "Para deleção é necessário estar logado.");
 

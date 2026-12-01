@@ -4,5 +4,6 @@ require ('conexao.php');
 require ('config.php');
 require ('config-usuario.php');
 
-echo deletarUsuario($conn);
+$id = $_GET['id'];
+echo deletarUsuario($id, $conn);
 ?>

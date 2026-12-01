@@ -2,7 +2,7 @@
 session_start();
 require('config.php');
 require('conexao.php');
-require('config-postagem.php');
+require('config-usuario.php');
 
 paginaRestrita(@$_SESSION["logado"], "login.php", "Para listar os usuários é necessário ter acesso.");
 

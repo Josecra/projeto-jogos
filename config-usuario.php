@@ -41,61 +41,67 @@ return $resultado;
 }
 
 function editarUsuario($ID, $email, $senha, $conn){
-$sql = "UPDATE `usuario` SET `ID` = '$ID', `email` = '$email', `senha` = '$senha' WHERE `usuario`.`ID` = 6";
+$sql = "UPDATE `usuario` SET `ID` = '$ID', `email` = '$email', `senha` = '$senha' WHERE `usuario`.`ID` = $ID";
 
-if(mysqli_query($conn, $sql)){
-    echo "Usuario cadastrado com sucesso";
-} else {
-    echo "Erro ao cadastrar usuário: " . mysqli_error($conn);
-}
+return mysqli_query($conn, $sql);
 }
 
 function listarUsuarios($conn){
-$sql = 'SELECT * FROM `usuario`';
-$result = mysqli_query($conn, $sql);
+    $sql = 'SELECT * FROM `usuario`';
+    $result = mysqli_query($conn, $sql);
 
-if(mysqli_num_rows($result) > 0){
-    echo '<main class="container my-auto py-5">
-    <div class="row justify-content-center">
-      <div class="col-12 col-lg-10 col-xl-9">
-        <div class="card bg-panel border-secondary-subtle rounded-4 shadow-lg">
-          <div class="card-body p-3 p-sm-4 p-md-5">
-            <div class="text-center mb-4">
-              <span class="badge rounded-pill text-bg-secondary bg-opacity-50 border border-secondary mb-2">
-                Lista de Usuários
-              </span>
-              <h1 class="h4 fw-bold text-white mb-1">Usuários cadastrados</h1>
-            </div>
+    if(mysqli_num_rows($result) > 0){
+        echo '<main class="container my-auto py-5">
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-10 col-xl-9">
+            <div class="card bg-panel border-secondary-subtle rounded-4 shadow-lg">
+              <div class="card-body p-3 p-sm-4 p-md-5">
+                <div class="text-center mb-4">
+                  <span class="badge rounded-pill text-bg-secondary bg-opacity-50 border border-secondary mb-2">
+                    Lista de Usuários
+                  </span>
+                  <h1 class="h4 fw-bold text-white mb-1">Usuários cadastrados</h1>
+                </div>
 
-            <div class="table-responsive rounded-3 border border-secondary-subtle">
-              <table class="table table-dark table-striped table-hover align-middle mb-0">
-                <thead>
-                  <tr>
-                    <th scope="col" class="py-3">ID</th>
-                    <th scope="col" class="py-3">E-mail</th>
-                    <th scope="col" class="py-3">Senha (Hash)</th>
-                  </tr>
-                </thead>
-                <tbody>';
+                <div class="table-responsive rounded-3 border border-secondary-subtle">
+                  <table class="table table-dark table-striped table-hover align-middle mb-0">
+                    <thead>
+                      <tr>
+                        <th scope="col" class="py-3">ID</th>
+                        <th scope="col" class="py-3">E-mail</th>
+                        <th scope="col" class="py-3">Senha (Hash)</th>
+                        <th scope="col" class="py-3 text-end">Ações</th>
+                      </tr>
+                    </thead>
+                    <tbody>';
 
-              while($dados = mysqli_fetch_assoc($result)){
-                echo '<tr>
-                  <th scope="row">'.$dados['ID'].'</th>
-                  <td>'.$dados['email'].'</td>
-                  <td>'.md5($dados['senha']).'</td>
-                </tr>';
-              }
-              echo '</tbody>
-              </table>
+                  while($dados = mysqli_fetch_assoc($result)){
+                    echo '
+                    <tr>
+                      <th scope="row">'.$dados['ID'].'</th>
+                      <td>'.$dados['email'].'</td>
+                      <td>'.md5($dados['senha']).'</td>
+                      <td class="text-end text-nowrap">
+                        <a href="editar-usuario.php?id='.$dados['ID'].'" class="btn btn-sm btn-outline-warning me-1" title="Editar">
+                          <i class="bi bi-pencil-square"></i> Editar
+                        </a>
+                        <a href="deletar-usuario.php?id='.$dados['ID'].'" class="btn btn-sm btn-outline-danger" title="Deletar" onclick="return confirm(\'Tem certeza que deseja excluir este usuário?\');">
+                          <i class="bi bi-trash"></i> Deletar
+                        </a>
+                      </td>
+                    </tr>';
+                  }
+                  echo '</tbody>
+                  </table>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  </main>';
-} else {
-    echo "Nenhum usuário encontrado";
-}
+      </main>';
+    } else {
+        echo "Nenhum usuário encontrado";
+    }
 }
 
 function criaFormularioCadastro ($action, $emailUsuario, $senhaUsuario) {
@@ -264,6 +270,7 @@ function criaFormularioEdicaoUsuario($idUsuario, $emailUsuario, $senhaUsuario) {
                     <span class="input-group-text bg-input border-secondary-subtle text-secondary-custom">
                       <i class="bi bi-hash"></i>
                     </span>
+                    <input type="hidden" name="ID" value="'.$idUsuario.'" />
                     <input
                       type="number"
                       id="id_usuario"
@@ -287,6 +294,7 @@ function criaFormularioEdicaoUsuario($idUsuario, $emailUsuario, $senhaUsuario) {
                       name="'.$emailUsuario.'"
                       class="form-control bg-input text-dark border-secondary-subtle"
                       placeholder="voce@exemplo.com"
+                      value="'.$emailUsuario.'"
                       required
                     />
                   </div>
@@ -301,7 +309,7 @@ function criaFormularioEdicaoUsuario($idUsuario, $emailUsuario, $senhaUsuario) {
                     <input
                       type="password"
                       id="senha"
-                      name="'.$senhaUsuario.'"
+                      name="senha"
                       minlength="6"
                       class="form-control bg-input text-dark border-secondary-subtle"
                       placeholder="Mín. 6 caracteres"
