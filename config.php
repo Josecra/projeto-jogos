@@ -186,10 +186,12 @@ function criaMenu($logado = 1){
 
       <div class="collapse navbar-collapse" id="menuPrincipal">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
-          '.criaLinkMenu("index.php", "Inicio").'
+          '.criaLinkMenu("perfil.php", "Inicio").'
           '.criaLinkMenu("cadastrar-postagem.php", "Cadastrar Postagem").'
           '.criaLinkMenu("listar-usuarios.php", "Listar Usuários").'
           '.criaLinkMenu("listar-postagens.php", "Listar Postagens").'
+          '.criaLinkMenu("cadastrar-usuario.php", "Cadastrar Usuário").'
+          '.criaLinkMenu("sair.php", "Sair").'
         </ul>
         </div>
       </div>
@@ -226,7 +228,6 @@ function criaMenu($logado = 1){
 
         <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2">
           '.criaLinkLogin('login.php', 'Entrar').'
-          '.criaLinkLogin('cadastrar-usuario.php', 'Cadastrar').'
         </div>
       </div>
     </div>

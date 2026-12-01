@@ -57,24 +57,26 @@ $result = mysqli_query($conn, $sql);
 if(mysqli_num_rows($result) > 0){
     echo '<main class="container my-auto py-5">
     <div class="row justify-content-center">
-      <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-5">
+      <div class="col-12 col-lg-10 col-xl-9">
         <div class="card bg-panel border-secondary-subtle rounded-4 shadow-lg">
-          <div class="card-body p-4 p-md-5">
+          <div class="card-body p-3 p-sm-4 p-md-5">
             <div class="text-center mb-4">
               <span class="badge rounded-pill text-bg-secondary bg-opacity-50 border border-secondary mb-2">
                 Lista de Usuários
               </span>
               <h1 class="h4 fw-bold text-white mb-1">Usuários cadastrados</h1>
             </div>
-            <table class="table table-dark table-striped table-hover">
-              <thead>
-                <tr>
-                  <th scope="col">ID</th>
-                  <th scope="col">E-mail</th>
-                  <th scope="col">Senha</th>
-                </tr>
-              </thead>
-              <tbody>';
+
+            <div class="table-responsive rounded-3 border border-secondary-subtle">
+              <table class="table table-dark table-striped table-hover align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th scope="col" class="py-3">ID</th>
+                    <th scope="col" class="py-3">E-mail</th>
+                    <th scope="col" class="py-3">Senha (Hash)</th>
+                  </tr>
+                </thead>
+                <tbody>';
 
               while($dados = mysqli_fetch_assoc($result)){
                 echo '<tr>
@@ -83,6 +85,14 @@ if(mysqli_num_rows($result) > 0){
                   <td>'.md5($dados['senha']).'</td>
                 </tr>';
               }
+              echo '</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>';
 } else {
     echo "Nenhum usuário encontrado";
 }
@@ -108,14 +118,11 @@ function criaFormularioCadastro ($action, $emailUsuario, $senhaUsuario) {
   <!-- Navbar minimalista -->
   <nav class="navbar navbar-dark bg-panel border-bottom border-secondary-subtle">
     <div class="container">
-      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="perfil.php">
         <span class="brand-icon d-inline-flex align-items-center justify-content-center rounded-3">
           <i class="bi bi-controller"></i>
         </span>
         <span>GameVault</span>
-      </a>
-      <a href="login.html" class="btn btn-sm btn-outline-secondary text-light">
-        Já tenho conta
       </a>
     </div>
   </nav>
@@ -135,6 +142,7 @@ function criaFormularioCadastro ($action, $emailUsuario, $senhaUsuario) {
             </div>
 
             <form method="POST" action="'.$action.'">
+              <div class="row g-3">
                 <div class="col-12">
                   <label for="email" class="form-label small text-secondary-custom">E-mail *</label>
                   <div class="input-group">
@@ -145,14 +153,14 @@ function criaFormularioCadastro ($action, $emailUsuario, $senhaUsuario) {
                       type="email"
                       id="email"
                       name="'.$emailUsuario.'"
-                      class="form-control bg-input text-light border-secondary-subtle"
+                      class="form-control bg-input text-dark border-secondary-subtle"
                       placeholder="voce@exemplo.com"
                       required
                     />
                   </div>
                 </div>
 
-                <div class="col-md-6">
+                <div class="col-12">
                   <label for="senha" class="form-label small text-secondary-custom">Senha *</label>
                   <div class="input-group">
                     <span class="input-group-text bg-input border-secondary-subtle text-secondary-custom">
@@ -163,7 +171,7 @@ function criaFormularioCadastro ($action, $emailUsuario, $senhaUsuario) {
                       id="senha"
                       name="'.$senhaUsuario.'"
                       minlength="6"
-                      class="form-control bg-input text-light border-secondary-subtle"
+                      class="form-control bg-input text-dark border-secondary-subtle"
                       placeholder="Mín. 6 caracteres"
                       required
                     />
@@ -172,7 +180,7 @@ function criaFormularioCadastro ($action, $emailUsuario, $senhaUsuario) {
 
                 <div class="col-12">
                   <label for="plataforma_fav" class="form-label small text-secondary-custom">Plataforma principal (opcional)</label>
-                  <select id="plataforma_fav" name="plataforma_fav" class="form-select bg-input text-light border-secondary-subtle">
+                  <select id="plataforma_fav" name="plataforma_fav" class="form-select bg-input text-dark border-secondary-subtle">
                     <option value="">Selecione...</option>
                     <option value="PC">PC</option>
                     <option value="PlayStation">PlayStation</option>
@@ -185,17 +193,12 @@ function criaFormularioCadastro ($action, $emailUsuario, $senhaUsuario) {
                 <div class="col-12 mt-4">
                   <div class="d-grid">
                     <button type="submit" class="btn btn-accent fw-semibold py-2">
-                      Criar minha conta <i class="bi bi-check2-circle ms-1"></i>
+                      Criar usuário <i class="bi bi-check2-circle ms-1"></i>
                     </button>
                   </div>
                 </div>
               </div>
             </form>
-
-            <p class="text-center small text-secondary-custom mt-4 mb-0">
-              Já possui cadastro?
-              <a href="login.php" class="fw-semibold text-decoration-none" style="color: #818cf8;">Fazer login</a>
-            </p>
           </div>
         </div>
       </div>
@@ -227,13 +230,13 @@ function criaFormularioEdicaoUsuario($idUsuario, $emailUsuario, $senhaUsuario) {
   <!-- Navbar minimalista -->
   <nav class="navbar navbar-dark bg-panel border-bottom border-secondary-subtle">
     <div class="container">
-      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.php">
         <span class="brand-icon d-inline-flex align-items-center justify-content-center rounded-3">
           <i class="bi bi-controller"></i>
         </span>
         <span>GameVault</span>
       </a>
-      <a href="login.html" class="btn btn-sm btn-outline-secondary text-light">
+      <a href="login.php" class="btn btn-sm btn-outline-secondary text-light">
         Já tenho conta
       </a>
     </div>
@@ -247,25 +250,26 @@ function criaFormularioEdicaoUsuario($idUsuario, $emailUsuario, $senhaUsuario) {
           <div class="card-body p-4 p-md-5">
             <div class="text-center mb-4">
               <span class="badge rounded-pill text-bg-secondary bg-opacity-50 border border-secondary mb-2">
-                Novo Jogador
+                Editar Perfil
               </span>
-              <h1 class="h4 fw-bold text-white mb-1">Crie sua conta no GameVault</h1>
-              <p class="small text-secondary-custom mb-0">Comece a organizar e avaliar sua coleção de jogos</p>
+              <h1 class="h4 fw-bold text-white mb-1">Atualize sua conta no GameVault</h1>
+              <p class="small text-secondary-custom mb-0">Altere seus dados de acesso abaixo</p>
             </div>
 
             <form method="POST" action="editar-usuario.php">
-            <div class="col-12">
-                  <label for="email" class="form-label small text-secondary-custom">E-mail *</label>
+              <div class="row g-3">
+                <div class="col-12">
+                  <label for="id_usuario" class="form-label small text-secondary-custom">ID do Usuário *</label>
                   <div class="input-group">
                     <span class="input-group-text bg-input border-secondary-subtle text-secondary-custom">
-                      <i class="bi bi-envelope"></i>
+                      <i class="bi bi-hash"></i>
                     </span>
                     <input
-                      type="email"
-                      id="email"
+                      type="number"
+                      id="id_usuario"
                       name="'.$idUsuario.'"
-                      class="form-control bg-input text-light border-secondary-subtle"
-                      placeholder="voce@exemplo.com"
+                      class="form-control bg-input text-dark border-secondary-subtle"
+                      placeholder="ID"
                       required
                     />
                   </div>
@@ -281,14 +285,14 @@ function criaFormularioEdicaoUsuario($idUsuario, $emailUsuario, $senhaUsuario) {
                       type="email"
                       id="email"
                       name="'.$emailUsuario.'"
-                      class="form-control bg-input text-light border-secondary-subtle"
+                      class="form-control bg-input text-dark border-secondary-subtle"
                       placeholder="voce@exemplo.com"
                       required
                     />
                   </div>
                 </div>
 
-                <div class="col-md-6">
+                <div class="col-12">
                   <label for="senha" class="form-label small text-secondary-custom">Senha *</label>
                   <div class="input-group">
                     <span class="input-group-text bg-input border-secondary-subtle text-secondary-custom">
@@ -299,7 +303,7 @@ function criaFormularioEdicaoUsuario($idUsuario, $emailUsuario, $senhaUsuario) {
                       id="senha"
                       name="'.$senhaUsuario.'"
                       minlength="6"
-                      class="form-control bg-input text-light border-secondary-subtle"
+                      class="form-control bg-input text-dark border-secondary-subtle"
                       placeholder="Mín. 6 caracteres"
                       required
                     />
@@ -308,7 +312,7 @@ function criaFormularioEdicaoUsuario($idUsuario, $emailUsuario, $senhaUsuario) {
 
                 <div class="col-12">
                   <label for="plataforma_fav" class="form-label small text-secondary-custom">Plataforma principal (opcional)</label>
-                  <select id="plataforma_fav" name="plataforma_fav" class="form-select bg-input text-light border-secondary-subtle">
+                  <select id="plataforma_fav" name="plataforma_fav" class="form-select bg-input text-dark border-secondary-subtle">
                     <option value="">Selecione...</option>
                     <option value="PC">PC</option>
                     <option value="PlayStation">PlayStation</option>
@@ -321,7 +325,7 @@ function criaFormularioEdicaoUsuario($idUsuario, $emailUsuario, $senhaUsuario) {
                 <div class="col-12 mt-4">
                   <div class="d-grid">
                     <button type="submit" class="btn btn-accent fw-semibold py-2">
-                      Criar minha conta <i class="bi bi-check2-circle ms-1"></i>
+                      Salvar alterações <i class="bi bi-check2-circle ms-1"></i>
                     </button>
                   </div>
                 </div>
@@ -342,5 +346,4 @@ function criaFormularioEdicaoUsuario($idUsuario, $emailUsuario, $senhaUsuario) {
 </body>
 </html>';
 }
-
 ?>
