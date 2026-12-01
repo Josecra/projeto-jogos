@@ -5,9 +5,8 @@ include('config-usuario.php');
 
 $email = $_POST['email'];
 $senha = $_POST['senha'];
-$senha_crypt = md5($senha);
 
-$usuario = buscarLogin($email, $senha_crypt, $conn);
+$usuario = buscarLogin($email, $senha, $conn);
 
 if($usuario != ""){
     //echo "ACERTOU E VC ESTÁ LOGADO";

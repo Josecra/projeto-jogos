@@ -3,7 +3,7 @@
   --bg-panel: #151a24;
   --bg-input: #1c2331;
   --border-subtle: rgba(255, 255, 255, 0.1);
-  --text-muted-custom: #9aa5b8;
+  --text-muted-custom: #000000;
   --accent: #6366f1;
   --accent-hover: #4f46e5;
 }
@@ -145,4 +145,18 @@ body.bg-dark {
 .btn-icon-danger:hover {
   color: #f87171;
   background-color: rgba(248, 113, 113, 0.12);
+}
+
+/* Garante contraste legível nos campos de formulário */
+input,
+select,
+textarea {
+  color: #1f2937;           /* Texto escuro legível */
+  background-color: #ffffff; /* Fundo claro explícito */
+}
+
+/* Garante que as opções do dropdown também tenham texto escuro */
+select option {
+  color: #1f2937;
+  background-color: #ffffff;
 }

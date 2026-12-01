@@ -1,24 +1,22 @@
 <?php
 
-function verificaMensagem(){
-$mensagem = "";
+function verificaMensagem() {  
 $tipo = "";
+$mensagem = "";
 
-if(isset($_GET["mensagem"]))
-{
-    $mensagem = $_GET["mensagem"];
-}
+    if(isset($_GET["mensagem"]))
+    {
+        $mensagem = $_GET["mensagem"];
+    }
 
-if(isset($_GET["tipo"]))
-{
-    $tipo = $_GET["tipo"];
-}
+    if(isset($_GET["tipo"]))
+    {
+        $tipo = $_GET["tipo"];
+    }
 
-if($mensagem != "")
+    if($mensagem != "")
     echo criaMensagem($tipo, $mensagem);
-
 }
-
 
 function criarTopo($logado = 0){
     return '<!DOCTYPE html>
@@ -42,34 +40,7 @@ function criarTopo($logado = 0){
   <link rel="stylesheet" href="assets/css/catalogo.css" />
 </head>
 <body class="bg-dark text-light">
-
 '.criaMenu($logado).'
-
-  <!-- Hero: Jogo do Momento em Destaque -->
-  <header class="py-4 py-md-5 border-bottom border-secondary-subtle hero-glow">
-    <div class="container">
-      <div class="row align-items-center g-4">
-        <div class="col-lg-7">
-          <span class="badge rounded-pill text-bg-secondary bg-opacity-50 border border-secondary mb-2">
-            <i class="bi bi-fire text-warning me-1"></i> Destaque da Semana • Jogos do Momento
-          </span>
-          <h1 class="display-6 fw-bold mb-2">Os Jogos Mais Comentados do Momento</h1>
-          <p class="text-secondary-custom mb-4">
-            Acompanhe os títulos em alta na comunidade, notas de destaque e lançamentos que estão dominando as sessões.
-          </p>
-          <div class="d-flex flex-wrap gap-2">
-            <a href="#em-alta" class="btn btn-accent fw-semibold">
-              <i class="bi bi-stars me-1"></i> Ver destaques
-            </a>
-            <a href="filtros.html" class="btn btn-outline-light">
-              <i class="bi bi-funnel me-1"></i> Filtrar catálogo
-            </a>
-          </div>
-        </div>
-  </header>
-  </main>
-
-
   <!-- Bootstrap 5.3 JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
@@ -189,7 +160,7 @@ function criaFormularioLogin($action){
 </html>';    
 }
 
-function criaMenu($logado = 0){
+function criaMenu($logado = 1){
   $html = "";
   if($logado == 1){
     $html = '<nav class="navbar navbar-expand-lg navbar-dark bg-panel border-bottom border-secondary-subtle">
@@ -215,9 +186,7 @@ function criaMenu($logado = 0){
 
       <div class="collapse navbar-collapse" id="menuPrincipal">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
-          '.criaLinkMenu("index.php", "Destaques").'
-          '.criaLinkMenu("filtros.php", "Filtros").'
-          '.criaLinkMenu("em-alta.php", "Em Alta").'
+          '.criaLinkMenu("index.php", "Inicio").'
           '.criaLinkMenu("cadastrar-postagem.php", "Cadastrar Postagem").'
           '.criaLinkMenu("listar-usuarios.php", "Listar Usuários").'
           '.criaLinkMenu("listar-postagens.php", "Listar Postagens").'
@@ -252,9 +221,6 @@ function criaMenu($logado = 0){
       <div class="collapse navbar-collapse" id="menuPrincipal">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
           '.criaLinkMenu("index.php", "Início").'
-          '.criaLinkMenu("filtros.php", "Filtros").'
-          '.criaLinkMenu("destaques.php", "Destaques").'
-          '.criaLinkMenu("em-alta.php", "Em Alta").'
         </ul>
         </div>
 
@@ -297,5 +263,82 @@ function paginaRestrita($logado, $pagina, $mensagem = "Acesso restrito. Faça lo
   if($logado == 0){
     header("Location: $pagina?mensagem=$mensagem&tipo=0");
   }
+}
+
+function criaMensagem($tipo, $mensagem) {
+    $html = "";
+    if ($mensagem != "") {
+        if($tipo == 0) {
+            $html = '<div class="mensagem erro">
+        <ion-icon name="alert-circle-outline"></ion-icon>
+        <span>'.$mensagem.'</span>
+        <button class="fechar">
+            <ion-icon name="close-outline"></ion-icon>
+        </button>
+    </div>';
+        } else if($tipo == 1) {
+            $html = '<div class="mensagem sucesso">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+        <span>'.$mensagem.'</span>
+        <button class="fechar">
+            <ion-icon name="close-outline"></ion-icon>
+        </button>
+    </div>';
+        }        
+    }
+    return $html;
+}
+
+function criarTopoHero($logado = 0){
+  return '<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameVault — Destaques dos Jogos do Momento</title>
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <!-- Bootstrap Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+  <!-- CSS customizado -->
+  <link rel="stylesheet" href="assets/css/catalogo.css" />
+</head>
+<body class="bg-dark text-light">
+
+'.criaMenu($logado).'
+
+  <!-- Hero: Jogo do Momento em Destaque -->
+  <header class="py-4 py-md-5 border-bottom border-secondary-subtle hero-glow">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="badge rounded-pill text-bg-secondary bg-opacity-50 border border-secondary mb-2">
+            <i class="bi bi-fire text-warning me-1"></i> Destaque da Semana • Jogos do Momento
+          </span>
+          <h1 class="display-6 fw-bold mb-2">Os Jogos Mais Comentados do Momento</h1>
+          <p class="text-secondary-custom mb-4">
+            Acompanhe os títulos em alta na comunidade, notas de destaque e lançamentos que estão dominando as sessões.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="#em-alta" class="btn btn-accent fw-semibold">
+              <i class="bi bi-stars me-1"></i> Ver destaques
+            </a>
+          </div>
+        </div>
+  </header>
+  </main>
+
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>';
 }
 ?>

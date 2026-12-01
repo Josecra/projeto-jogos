@@ -5,5 +5,5 @@ $logado = @$_SESSION["logado"];
 
 paginaRestrita($logado, "perfil.php", "Hummmm estou indo pra index");
 
-echo criarTopo($logado);
+echo criarTopoHero($logado);
 ?>

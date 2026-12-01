@@ -1,4 +1,5 @@
 <?php
+session_start();
 require('conexao.php');
 require('config-usuario.php');
 
