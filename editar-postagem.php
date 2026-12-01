@@ -7,6 +7,7 @@ $logado = @$_SESSION["logado"];
 
 paginaRestrita(@$_SESSION['logado'], "login.php", "Você precisa estar logado para acessar essa página.");
 verificaMensagem();
+echo criarTopo($logado);
 
 $titulo = @$_POST['titulo'];
 $ano = @$_POST['ano'];
@@ -18,7 +19,6 @@ $imagem = @$_POST['imagem'];
 $anotacoes = @$_POST['anotacoes'];
 $ID_Usuario = @$_SESSION['id'];
 
-echo criarTopo($logado);
 echo criaFormularioEdicaoPostagem($titulo, $ano, $estudio, $plataforma, $status, $nota, $imagem, $anotacoes, $ID_Usuario, $conn);
 
 ?>
