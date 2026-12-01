@@ -1,0 +1,148 @@
+:root {
+  --bg-body: #0d1017;
+  --bg-panel: #151a24;
+  --bg-input: #1c2331;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --text-muted-custom: #9aa5b8;
+  --accent: #6366f1;
+  --accent-hover: #4f46e5;
+}
+
+body.bg-dark {
+  background-color: var(--bg-body) !important;
+}
+
+.bg-panel {
+  background-color: var(--bg-panel) !important;
+}
+
+.bg-input {
+  background-color: var(--bg-input) !important;
+}
+
+.bg-input:focus {
+  background-color: var(--bg-input);
+  color: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25);
+}
+
+.text-secondary-custom {
+  color: var(--text-muted-custom);
+}
+
+/* Marca e botão principal */
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  background: rgba(99, 102, 241, 0.16);
+  color: #818cf8;
+  border: 1px solid rgba(99, 102, 241, 0.35);
+}
+
+.btn-accent {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn-accent:hover,
+.btn-accent:focus {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #fff;
+}
+
+/* Cabeçalho e cards de estatística */
+.hero-glow {
+  background: radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.14), transparent 55%);
+}
+
+.stat-card,
+.filter-bar {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Cards dos jogos */
+.game-card {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.game-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(129, 140, 248, 0.45);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+}
+
+.cover-wrapper {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #090c11;
+}
+
+.game-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.game-card:hover .game-cover {
+  transform: scale(1.04);
+}
+
+/* Badges de status e nota */
+.status-badge,
+.rating-badge {
+  backdrop-filter: blur(8px);
+  font-weight: 600;
+  padding: 0.45em 0.7em;
+  border-radius: 999px;
+}
+
+.rating-badge {
+  background-color: rgba(13, 16, 23, 0.78);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.status-done {
+  background-color: rgba(25, 135, 84, 0.88);
+  color: #fff;
+}
+
+.status-playing {
+  background-color: rgba(13, 202, 240, 0.88);
+  color: #08131a;
+}
+
+.status-backlog {
+  background-color: rgba(108, 117, 125, 0.88);
+  color: #fff;
+}
+
+.platform-pill {
+  background-color: rgba(255, 255, 255, 0.06);
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+}
+
+/* Botões de ação nos cards */
+.btn-icon {
+  color: var(--text-muted-custom);
+  border: 1px solid transparent;
+}
+
+.btn-icon:hover {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.btn-icon-danger:hover {
+  color: #f87171;
+  background-color: rgba(248, 113, 113, 0.12);
+}

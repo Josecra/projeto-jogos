@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Filtros de Jogos — GameVault</title>
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <!-- Bootstrap Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+  <!-- CSS customizado -->
+  <link rel="stylesheet" href="assets/css/catalogo.css" />
+</head>
+<body class="bg-dark text-light">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-panel border-bottom border-secondary-subtle">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+        <span class="brand-icon d-inline-flex align-items-center justify-content-center rounded-3">
+          <i class="bi bi-controller"></i>
+        </span>
+        <span>GameVault</span>
+      </a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#menuFiltros"
+        aria-controls="menuFiltros"
+        aria-expanded="false"
+        aria-label="Alternar navegação"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menuFiltros">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Destaques</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="filtros.html">Filtros</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="em-alta.html">Em Alta</a>
+          </li>
+        </ul>
+
+        <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2">
+          <!-- Login rápido inline (mobile) -->
+          <form class="d-flex flex-column flex-sm-row gap-2 d-lg-none my-2" method="POST" action="autenticar.php">
+            <input
+              type="email"
+              name="email"
+              class="form-control form-control-sm bg-input text-light border-secondary-subtle"
+              placeholder="E-mail"
+              required
+            />
+            <input
+              type="password"
+              name="senha"
+              class="form-control form-control-sm bg-input text-light border-secondary-subtle"
+              placeholder="Senha"
+              required
+            />
+            <button type="submit" class="btn btn-sm btn-outline-light fw-semibold">
+              Entrar
+            </button>
+          </form>
+
+          <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2">
+          <a href="login.html" class="btn btn-outline-light btn-sm fw-semibold px-3 py-2">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Entrar
+          </a>
+
+          <a href="cadastro.html" class="btn btn-sm btn-outline-secondary text-light px-3 py-2">
+            Cadastrar
+          </a>
+
+          <a href="novo_jogo.html" class="btn btn-sm btn-accent fw-semibold px-3 py-2">
+            <i class="bi bi-plus-lg me-1"></i> Publicar Jogo
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Cabeçalho -->
+  <header class="py-4 border-bottom border-secondary-subtle hero-glow">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <span class="badge rounded-pill text-bg-secondary bg-opacity-50 border border-secondary mb-2">
+            Busca e Refinamento
+          </span>
+          <h1 class="h2 fw-bold mb-1">Filtrar Jogos</h1>
+          <p class="text-secondary-custom small mb-0">
+            Refine por título, estúdio, plataforma, status, nota mínima ou ordem de exibição.
+          </p>
+        </div>
+        <a href="index.html" class="btn btn-sm btn-outline-secondary text-light">
+          <i class="bi bi-arrow-left me-1"></i> Voltar aos destaques
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Painel de Filtros -->
+  <section class="py-4">
+    <div class="container">
+      <form id="formFiltros" class="filter-bar p-3 p-md-4 rounded-4" method="GET" action="filtros.php">
+        <div class="row g-3 align-items-end">
+          <div class="col-md-4">
+            <label for="busca" class="form-label small text-secondary-custom">Título ou estúdio</label>
+            <div class="input-group">
+              <span class="input-group-text bg-input border-secondary-subtle text-secondary-custom">
+                <i class="bi bi-search"></i>
+              </span>
+              <input
+                type="text"
+                id="busca"
+                name="busca"
+                class="form-control bg-input text-light border-secondary-subtle"
+                placeholder="Ex.: Elden Ring, Hades, Celeste..."
+              />
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-md-2">
+            <label for="status" class="form-label small text-secondary-custom">Status</label>
+            <select id="status" name="status" class="form-select bg-input text-light border-secondary-subtle">
+              <option value="">Todos</option>
+              <option value="quero_jogar">Quero jogar</option>
+              <option value="jogando">Jogando</option>
+              <option value="concluido">Concluído</option>
+            </select>
+          </div>
+
+          <div class="col-sm-6 col-md-2">
+            <label for="plataforma" class="form-label small text-secondary-custom">Plataforma</label>
+            <select id="plataforma" name="plataforma" class="form-select bg-input text-light border-secondary-subtle">
+              <option value="">Todas</option>
+              <option value="PC">PC</option>
+              <option value="PS5">PS5</option>
+              <option value="Switch">Switch</option>
+            </select>
+          </div>
+
+          <div class="col-sm-6 col-md-2">
+            <label for="nota_min" class="form-label small text-secondary-custom">Nota mínima</label>
+            <select id="nota_min" name="nota_min" class="form-select bg-input text-light border-secondary-subtle">
+              <option value="0">Qualquer nota</option>
+              <option value="4">4.0+ estrelas</option>
+              <option value="4.5">4.5+ estrelas</option>
+              <option value="5">5.0 estrelas</option>
+            </select>
+          </div>
+
+          <div class="col-sm-6 col-md-2">
+            <label for="ordenar" class="form-label small text-secondary-custom">Ordenar por</label>
+            <select id="ordenar" name="ordenar" class="form-select bg-input text-light border-secondary-subtle">
+              <option value="recentes">Mais recentes</option>
+              <option value="nota">Maior nota</option>
+              <option value="ano">Ano</option>
+              <option value="titulo">Título (A–Z)</option>
+            </select>
+          </div>
+
+          <div class="col-12 d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2">
+            <span id="contadorResultados" class="small text-secondary-custom">
+              Exibindo 4 jogos encontrados
+            </span>
+            <div class="d-flex gap-2">
+              <button type="button" id="btnLimpar" class="btn btn-sm btn-outline-secondary text-light">
+                <i class="bi bi-x-circle me-1"></i> Limpar filtros
+              </button>
+              <button type="submit" class="btn btn-sm btn-accent fw-semibold px-3">
+                <i class="bi bi-funnel me-1"></i> Aplicar filtros
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Resultados Filtrados -->
+  <main class="pb-5">
+    <div class="container">
+      <div id="gradeResultados" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
+
+        <!-- Card 1 -->
+        <div
+          class="col jogo-item"
+          data-titulo="hollow knight"
+          data-estudio="team cherry"
+          data-ano="2017"
+          data-status="concluido"
+          data-plataforma="PC Switch"
+          data-nota="5.0"
+        >
+          <article class="card game-card h-100 rounded-4 overflow-hidden">
+            <div class="cover-wrapper position-relative">
+              <img
+                src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80"
+                class="card-img-top game-cover"
+                alt="Capa de Hollow Knight"
+              />
+              <span class="badge status-badge status-done position-absolute top-0 start-0 m-3">
+                <i class="bi bi-check-circle-fill me-1"></i> Concluído
+              </span>
+              <span class="badge rating-badge position-absolute top-0 end-0 m-3">
+                <i class="bi bi-star-fill text-warning me-1"></i> 5.0
+              </span>
+            </div>
+
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center small text-secondary-custom mb-1">
+                <span>Team Cherry • 2017</span>
+                <span class="platform-pill">PC / Switch</span>
+              </div>
+              <h2 class="h5 card-title fw-bold text-white mb-2">Hollow Knight</h2>
+              <p class="card-text small text-secondary-custom flex-grow-1">
+                Metroidvania atmosférico com exploração profunda, trilha marcante e chefes desafiadores.
+              </p>
+              <div class="d-flex justify-content-between align-items-center pt-3 mt-2 border-top border-secondary-subtle">
+                <span class="small text-secondary-custom">Nota: 5.0</span>
+                <a href="index.html" class="btn btn-sm btn-outline-secondary text-light">Ver em destaques</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 2 -->
+        <div
+          class="col jogo-item"
+          data-titulo="hades ii"
+          data-estudio="supergiant games"
+          data-ano="2024"
+          data-status="jogando"
+          data-plataforma="PC"
+          data-nota="4.5"
+        >
+          <article class="card game-card h-100 rounded-4 overflow-hidden">
+            <div class="cover-wrapper position-relative">
+              <img
+                src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=800&q=80"
+                class="card-img-top game-cover"
+                alt="Capa de Hades II"
+              />
+              <span class="badge status-badge status-playing position-absolute top-0 start-0 m-3">
+                <i class="bi bi-play-circle-fill me-1"></i> Jogando
+              </span>
+              <span class="badge rating-badge position-absolute top-0 end-0 m-3">
+                <i class="bi bi-star-fill text-warning me-1"></i> 4.5
+              </span>
+            </div>
+
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center small text-secondary-custom mb-1">
+                <span>Supergiant Games • 2024</span>
+                <span class="platform-pill">PC</span>
+              </div>
+              <h2 class="h5 card-title fw-bold text-white mb-2">Hades II</h2>
+              <p class="card-text small text-secondary-custom flex-grow-1">
+                Roguelike de ação ágil com feitiçaria, bênçãos mitológicas e ritmo viciante a cada run.
+              </p>
+              <div class="d-flex justify-content-between align-items-center pt-3 mt-2 border-top border-secondary-subtle">
+                <span class="small text-secondary-custom">Nota: 4.5</span>
+                <a href="index.html" class="btn btn-sm btn-outline-secondary text-light">Ver em destaques</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 3 -->
+        <div
+          class="col jogo-item"
+          data-titulo="expedition 33"
+          data-estudio="sandfall interactive"
+          data-ano="2025"
+          data-status="quero_jogar"
+          data-plataforma="PS5 PC"
+          data-nota="0"
+        >
+          <article class="card game-card h-100 rounded-4 overflow-hidden">
+            <div class="cover-wrapper position-relative">
+              <img
+                src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80"
+                class="card-img-top game-cover"
+                alt="Capa de Expedition 33"
+              />
+              <span class="badge status-badge status-backlog position-absolute top-0 start-0 m-3">
+                <i class="bi bi-bookmark-fill me-1"></i> Quero jogar
+              </span>
+              <span class="badge rating-badge position-absolute top-0 end-0 m-3">
+                <i class="bi bi-star text-secondary-custom me-1"></i> —
+              </span>
+            </div>
+
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center small text-secondary-custom mb-1">
+                <span>Sandfall Interactive • 2025</span>
+                <span class="platform-pill">PS5 / PC</span>
+              </div>
+              <h2 class="h5 card-title fw-bold text-white mb-2">Expedition 33</h2>
+              <p class="card-text small text-secondary-custom flex-grow-1">
+                RPG de fantasia sombria com combate por turnos reativo e direção de arte marcante.
+              </p>
+              <div class="d-flex justify-content-between align-items-center pt-3 mt-2 border-top border-secondary-subtle">
+                <span class="small text-secondary-custom">Sem nota</span>
+                <a href="index.html" class="btn btn-sm btn-outline-secondary text-light">Ver em destaques</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 4 -->
+        <div
+          class="col jogo-item"
+          data-titulo="celeste"
+          data-estudio="maddy makes games"
+          data-ano="2018"
+          data-status="concluido"
+          data-plataforma="PC PS5 Switch"
+          data-nota="4.8"
+        >
+          <article class="card game-card h-100 rounded-4 overflow-hidden">
+            <div class="cover-wrapper position-relative">
+              <img
+                src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=800&q=80"
+                class="card-img-top game-cover"
+                alt="Capa de Celeste"
+              />
+              <span class="badge status-badge status-done position-absolute top-0 start-0 m-3">
+                <i class="bi bi-check-circle-fill me-1"></i> Concluído
+              </span>
+              <span class="badge rating-badge position-absolute top-0 end-0 m-3">
+                <i class="bi bi-star-fill text-warning me-1"></i> 4.8
+              </span>
+            </div>
+
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center small text-secondary-custom mb-1">
+                <span>Maddy Makes Games • 2018</span>
+                <span class="platform-pill">Multiplataforma</span>
+              </div>
+              <h2 class="h5 card-title fw-bold text-white mb-2">Celeste</h2>
+              <p class="card-text small text-secondary-custom flex-grow-1">
+                Plataforma de precisão milimétrica com controles responsivos e narrativa sensível.
+              </p>
+              <div class="d-flex justify-content-between align-items-center pt-3 mt-2 border-top border-secondary-subtle">
+                <span class="small text-secondary-custom">Nota: 4.8</span>
+                <a href="index.html" class="btn btn-sm btn-outline-secondary text-light">Ver em destaques</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+
+      <div id="semResultados" class="text-center py-5 d-none">
+        <i class="bi bi-search fs-2 text-secondary-custom d-block mb-2"></i>
+        <p class="text-secondary-custom mb-3">Nenhum jogo encontrado com os filtros selecionados.</p>
+        <button type="button" id="btnResetarVazio" class="btn btn-sm btn-accent fw-semibold">
+          Mostrar todos os jogos
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const formFiltros = document.getElementById('formFiltros');
+    const buscaInput = document.getElementById('busca');
+    const statusSelect = document.getElementById('status');
+    const plataformaSelect = document.getElementById('plataforma');
+    const notaMinSelect = document.getElementById('nota_min');
+    const ordenarSelect = document.getElementById('ordenar');
+    const grade = document.getElementById('gradeResultados');
+    const itens = Array.from(document.querySelectorAll('.jogo-item'));
+    const contador = document.getElementById('contadorResultados');
+    const semResultados = document.getElementById('semResultados');
+    const btnLimpar = document.getElementById('btnLimpar');
+    const btnResetarVazio = document.getElementById('btnResetarVazio');
+
+    // Lê parâmetro ?busca=... da URL se vier da página de destaques
+    const paramsUrl = new URLSearchParams(window.location.search);
+    if (paramsUrl.get('busca')) {
+      buscaInput.value = paramsUrl.get('busca');
+    }
+
+    function aplicarFiltros() {
+      const termo = buscaInput.value.trim().toLowerCase();
+      const status = statusSelect.value;
+      const plataforma = plataformaSelect.value;
+      const notaMin = parseFloat(notaMinSelect.value) || 0;
+      const ordem = ordenarSelect.value;
+
+      let visiveis = 0;
+
+      itens.forEach((item) => {
+        const titulo = item.dataset.titulo;
+        const estudio = item.dataset.estudio;
+        const itemStatus = item.dataset.status;
+        const itemPlataforma = item.dataset.plataforma;
+        const itemNota = parseFloat(item.dataset.nota) || 0;
+
+        const matchBusca = !termo || titulo.includes(termo) || estudio.includes(termo);
+        const matchStatus = !status || itemStatus === status;
+        const matchPlataforma = !plataforma || itemPlataforma.includes(plataforma);
+        const matchNota = itemNota >= notaMin;
+
+        const mostrar = matchBusca && matchStatus && matchPlataforma && matchNota;
+        item.classList.toggle('d-none', !mostrar);
+        if (mostrar) visiveis++;
+      });
+
+      const ordenados = [...itens].sort((a, b) => {
+        if (ordem === 'nota') return (parseFloat(b.dataset.nota) || 0) - (parseFloat(a.dataset.nota) || 0);
+        if (ordem === 'ano') return (parseInt(b.dataset.ano, 10) || 0) - (parseInt(a.dataset.ano, 10) || 0);
+        if (ordem === 'titulo') return a.dataset.titulo.localeCompare(b.dataset.titulo);
+        return 0;
+      });
+
+      ordenados.forEach((el) => grade.appendChild(el));
+
+      contador.textContent = `Exibindo ${visiveis} ${visiveis === 1 ? 'jogo encontrado' : 'jogos encontrados'}`;
+      semResultados.classList.toggle('d-none', visiveis > 0);
+    }
+
+    function limparFiltros() {
+      buscaInput.value = '';
+      statusSelect.value = '';
+      plataformaSelect.value = '';
+      notaMinSelect.value = '0';
+      ordenarSelect.value = 'recentes';
+      aplicarFiltros();
+    }
+
+    [buscaInput, statusSelect, plataformaSelect, notaMinSelect, ordenarSelect].forEach((el) => {
+      el.addEventListener('input', aplicarFiltros);
+      el.addEventListener('change', aplicarFiltros);
+    });
+
+    formFiltros.addEventListener('submit', (e) => {
+      e.preventDefault();
+      aplicarFiltros();
+    });
+
+    btnLimpar.addEventListener('click', limparFiltros);
+    btnResetarVazio.addEventListener('click', limparFiltros);
+
+    aplicarFiltros();
+  </script>
+</body>
+</html>
