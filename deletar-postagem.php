@@ -3,9 +3,7 @@ session_start();
 require('config.php');
 require('conexao.php');
 require('config-postagem.php');
-$logado = @$_SESSION["logado"];
 
-verificaMensagem();
 paginaRestrita(@$_SESSION['logado'], "login.php", "Você precisa estar logado para acessar essa página.");
 
 $id = $_GET["id"];
