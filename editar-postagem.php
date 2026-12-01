@@ -14,10 +14,9 @@ $estudio = @$_POST['estudio'];
 $plataforma = @$_POST['plataforma'];
 $status = @$_POST['status'];
 $nota = @$_POST['nota'];
-$imagem = @$_POST['imagem'];
 $anotacoes = @$_POST['anotacoes'];
 $ID_Usuario = @$_SESSION['id'];
 
-echo criaFormularioEdicaoPostagem($titulo, $ano, $estudio, $plataforma, $status, $nota, $imagem, $anotacoes, $ID_Usuario, $conn);
+echo criaFormularioEdicaoPostagem($titulo, $ano, $estudio, $plataforma, $status, $nota, $anotacoes, $ID_Usuario, $conn);
 
 ?>

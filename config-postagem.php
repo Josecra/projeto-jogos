@@ -1,106 +1,69 @@
 <?php
-require ('conexao.php');
-require ('config-usuario.php');
+include('conexao.php');
 
-function cadastrarPostagem($titulo, $ano, $estudio, $plataforma, $status, $nota, $imagem, $anotacoes, $ID_Usuario){
-    global $conn;
-    $sql = "INSERT INTO `acervo_usuario` (`ID`, `titulo_jogo`, `ano`, `estudio`, `plataforma`, `status`, `nota`, `imagem`, `anotacoes`, `ID_Usuario`) VALUES 
-    ('NULL','$titulo','$ano','$estudio','$plataforma','$status','$nota','$imagem','$anotacoes','$ID_Usuario')";
-    $postagem = mysqli_query($conn, $sql);
-
-    return $postagem;
-}
-
-function deletarPostagem($id, $conn){
-$sql = "DELETE FROM acervo_usuario WHERE `ID` = $id";
-
-if(mysqli_query($conn, $sql)){
-    header("Location: listar-postagem.php?mensagem=Postagem deletada com sucesso&tipo=1");
-} else {
-    echo "Erro ao deletar postagem: " . mysqli_error($conn);
-}
-}
-
-function listarPostagem($conn){
-    $html = '<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4 gamevault-grid">';
-    $sql = "SELECT * FROM `acervo_usuario` ORDER BY `ID` DESC";
+function cadastrarPostagem($titulo, $ano, $estudio, $plataforma, $status, $nota, $anotacoes, $ID_Usuario, $conn) {
+    $sql = "INSERT INTO `acervo_usuario` (`ID`, `titulo_jogo`, `ano`, `estudio`, `plataforma`, `status`, `nota`, `anotacoes`, `ID_Usuario`) VALUES (NULL, '$titulo', '$ano', '$estudio', '$plataforma', '$status', '$nota', '$imagem', '$anotacoes', '$ID_Usuario');";
 
     $resultado = mysqli_query($conn, $sql);
 
-    if($resultado && mysqli_num_rows($resultado) > 0){
-        while($row = mysqli_fetch_assoc($resultado)){
-            $id         = htmlspecialchars($row['ID'], ENT_QUOTES, 'UTF-8');
-            $titulo     = htmlspecialchars($row['titulo_jogo'], ENT_QUOTES, 'UTF-8');
-            $ano        = htmlspecialchars($row['ano'], ENT_QUOTES, 'UTF-8');
-            $estudio    = htmlspecialchars($row['estudio'], ENT_QUOTES, 'UTF-8');
-            $plataforma = htmlspecialchars($row['plataforma'], ENT_QUOTES, 'UTF-8');
-            $status     = htmlspecialchars($row['status'], ENT_QUOTES, 'UTF-8');
-            $nota       = htmlspecialchars($row['nota'], ENT_QUOTES, 'UTF-8');
-            $imagem     = htmlspecialchars($row['imagem'], ENT_QUOTES, 'UTF-8');
-            $anotacoes  = htmlspecialchars($row['anotacoes'], ENT_QUOTES, 'UTF-8');
+    return $resultado;
+}
 
-            $html .= '
-            <div class="col">
-                <article class="card game-card h-100 border-0 rounded-4 overflow-hidden shadow-sm">
-                    <div class="game-card-media position-relative">
-                        <img src="' . $imagem . '" alt="Capa de ' . $titulo . '" class="game-card-img" loading="lazy">
-                        <span class="badge game-status-badge">' . $status . '</span>
-                        <span class="badge game-score-badge">
-                            <i class="bi bi-star-fill text-warning me-1"></i>' . $nota . '
-                        </span>
+function deletarPostagem($id, $conn) {
+    $sql = "DELETE FROM `acervo_usuario` WHERE `acervo_usuario`.`ID` = $id;";
+
+    $resultado = mysqli_query($conn, $sql);
+
+    return $resultado;
+}
+
+function listarPostagem($conn) {
+    $html = "";
+    $sql = "SELECT * FROM `acervo_usuario`";
+
+    $resultado = mysqli_query($conn, $sql);
+
+    if (mysqli_num_rows($resultado) > 0) {
+        $html .= '<main class="container py-4">
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">';
+
+        while ($dados = mysqli_fetch_assoc($resultado)) {
+            $html .= '<div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">' . $dados["titulo_jogo"] . '</h5>
+                        <p class="card-text"><strong>Ano:</strong> ' . $dados["ano"] . '</p>
+                        <p class="card-text"><strong>Estúdio:</strong> ' . $dados["estudio"] . '</p>
+                        <p class="card-text"><strong>Plataforma:</strong> ' . $dados["plataforma"] . '</p>
+                        <p class="card-text"><strong>Status:</strong> ' . $dados["status"] . '</p>
+                        <p class="card-text"><strong>Nota:</strong> ' . $dados["nota"] . '</p>
+                        <p class="card-text">' . $dados["anotacoes"] . '</p>
                     </div>
-
-                    <div class="card-body d-flex flex-column p-3 p-md-4">
-                        <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
-                            <h2 class="h5 card-title game-card-title fw-bold mb-0">' . $titulo . '</h2>
-                            <span class="game-year-tag">' . $ano . '</span>
-                        </div>
-
-                        <p class="game-meta small mb-3">
-                            <span><i class="bi bi-building me-1"></i>' . $estudio . '</span>
-                            <span class="mx-1">•</span>
-                            <span><i class="bi bi-pc-display me-1"></i>' . $plataforma . '</span>
-                        </p>
-
-                        <p class="card-text game-notes small flex-grow-1 mb-3">' . $anotacoes . '</p>
-
-                        <div class="game-card-footer pt-3 mt-auto d-flex justify-content-between align-items-center gap-2">
-                            <small class="text-secondary">#ID ' . $id . '</small>
-                            <div class="d-flex gap-2">
-                                <a href="editar-postagem.php?id=' . $id . '" class="btn btn-sm btn-outline-primary rounded-3 px-3">
-                                    <i class="bi bi-pencil-square me-1"></i>Editar
-                                </a>
-                                <a href="deletar-postagem.php?id=' . $id . '" class="btn btn-sm btn-outline-danger rounded-3 px-3" onclick="return confirm(\'Deseja realmente excluir esta postagem?\');">
-                                    <i class="bi bi-trash me-1"></i>Deletar
-                                </a>
-                            </div>
+                    <div class="card-footer d-flex justify-content-between align-items-center">
+                        <small>ID: ' . $dados["ID"] . ' | Usuário: ' . $dados["ID_Usuario"] . '</small>
+                        <div>
+                            <a href="editar-postagem.php?id=' . $dados["ID"] . '" class="btn btn-sm btn-warning">Editar</a>
+                            <a href="deletar-postagem.php?id=' . $dados["ID"] . '" class="btn btn-sm btn-danger">Deletar</a>
                         </div>
                     </div>
-                </article>
+                </div>
             </div>';
         }
+
+        $html .= '</div></main>';
     } else {
-        $html .= '
-        <div class="col-12">
-            <div class="empty-vault text-center p-5 rounded-4">
-                <i class="bi bi-controller fs-1 d-block mb-2"></i>
-                <p class="mb-0">Nenhuma postagem encontrada no seu acervo.</p>
-            </div>
-        </div>';
+        $html .= "Nao tem registro";
     }
 
-    $html .= '</div>';
     return $html;
 }
 
- function editarPostagem($id, $titulo, $descricao, $ID_Usuario, $conn){
-    $sql = "UPDATE `acervo_usuario` SET `titulo_jogo` = '$titulo', `descricao` = '$descricao', `ID_Usuario` = '$ID_Usuario' WHERE `ID` = $id";
+function editarPostagem($id, $titulo, $ano, $estudio, $plataforma, $status, $nota, $anotacoes, $ID_Usuario, $conn) {
+    $sql = "UPDATE `acervo_usuario` SET `titulo_jogo` = '$titulo', `ano` = '$ano', `estudio` = '$estudio', `plataforma` = '$plataforma', `status` = '$status', `nota` = '$nota', `anotacoes` = '$anotacoes', `ID_Usuario` = '$ID_Usuario' WHERE `acervo_usuario`.`ID` = $id;";
 
-    if(mysqli_query($conn, $sql)){
-        header("Location: listar-postagem.php?mensagem=Postagem editada com sucesso&tipo=1");
-    } else {
-        echo "Erro ao editar postagem: " . mysqli_error($conn);
-    }
+    $resultado = mysqli_query($conn, $sql);
+
+    return $resultado;
 }
 
 function criaFormularioPostagem() {
@@ -111,11 +74,8 @@ function criaFormularioPostagem() {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cadastrar Postagem — GameVault</title>
 
-  <!-- Bootstrap 5.3 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <!-- Bootstrap Icons -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-  <!-- CSS customizado -->
   <link rel="stylesheet" href="assets/css/catalogo.css" />
   <style>
     .card input,
@@ -136,7 +96,6 @@ function criaFormularioPostagem() {
 </head>
 <body class="bg-dark text-dark d-flex flex-column min-vh-100 hero-glow">
 
-  <!-- Conteúdo Principal -->
   <main class="container my-auto py-5">
     <div class="row justify-content-center">
       <div class="col-12 col-md-9 col-lg-7 col-xl-6">
@@ -151,7 +110,6 @@ function criaFormularioPostagem() {
             </div>
 
             <form method="POST" action="cadastrar-postagem.php" enctype="multipart/form-data">
-              <!-- Título do Jogo -->
               <div class="mb-3">
                 <label for="titulo_jogo" class="form-label small text-dark fw-semibold">Título do Jogo</label>
                 <div class="input-group">
@@ -169,7 +127,6 @@ function criaFormularioPostagem() {
                 </div>
               </div>
 
-              <!-- Ano e Estúdio -->
               <div class="row g-3 mb-3">
                 <div class="col-12 col-sm-4">
                   <label for="ano" class="form-label small text-dark fw-semibold">Ano</label>
@@ -208,7 +165,6 @@ function criaFormularioPostagem() {
                 </div>
               </div>
 
-              <!-- Plataforma, Status e Nota -->
               <div class="row g-3 mb-3">
                 <div class="col-12 col-sm-5">
                   <label for="plataforma" class="form-label small text-dark fw-semibold">Plataforma</label>
@@ -276,25 +232,6 @@ function criaFormularioPostagem() {
                 </div>
               </div>
 
-              <!-- Imagem de Capa -->
-              <div class="mb-3">
-                <label for="imagem" class="form-label small text-dark fw-semibold">Imagem de Capa</label>
-                <div class="input-group">
-                  <span class="input-group-text bg-light border-secondary-subtle text-dark">
-                    <i class="bi bi-image"></i>
-                  </span>
-                  <input
-                    type="file"
-                    id="imagem"
-                    name="imagem"
-                    accept="image/*"
-                    class="form-control bg-white text-dark border-secondary-subtle"
-                    required
-                  />
-                </div>
-              </div>
-
-              <!-- ID do Usuário -->
               <div class="mb-3">
                 <label for="ID_Usuario" class="form-label small text-dark fw-semibold">ID do Usuário</label>
                 <div class="input-group">
@@ -312,7 +249,6 @@ function criaFormularioPostagem() {
                 </div>
               </div>
 
-              <!-- Anotações -->
               <div class="mb-4">
                 <label for="anotacoes" class="form-label small text-dark fw-semibold">Anotações</label>
                 <textarea
@@ -325,9 +261,8 @@ function criaFormularioPostagem() {
                 ></textarea>
               </div>
 
-              <!-- Botões -->
               <div class="d-grid gap-2">
-                <button type="submit" class="btn btn-primary fw-semibold py-2">
+                <button href="listar-postagens.php" type="submit" class="btn btn-primary fw-semibold py-2">
                   Publicar Postagem <i class="bi bi-check-lg ms-1"></i>
                 </button>
                 <a href="perfil.php" class="btn btn-outline-secondary text-dark btn-sm py-2">
@@ -346,7 +281,7 @@ function criaFormularioPostagem() {
 </html>';
 }
 
-function criaFormularioEdicaoPostagem($titulo, $ano, $estudio, $plataforma, $status, $nota, $imagem, $anotacoes, $ID_Usuario){
+function criaFormularioEdicaoPostagem($id, $titulo, $ano, $estudio, $plataforma, $status, $nota, $anotacoes, $ID_Usuario) {
     return '<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -354,11 +289,8 @@ function criaFormularioEdicaoPostagem($titulo, $ano, $estudio, $plataforma, $sta
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Editar Postagem — GameVault</title>
 
-  <!-- Bootstrap 5.3 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <!-- Bootstrap Icons -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-  <!-- CSS customizado -->
   <link rel="stylesheet" href="assets/css/catalogo.css" />
   <style>
     .card input,
@@ -379,7 +311,6 @@ function criaFormularioEdicaoPostagem($titulo, $ano, $estudio, $plataforma, $sta
 </head>
 <body class="bg-dark text-dark d-flex flex-column min-vh-100 hero-glow">
 
-  <!-- Conteúdo Principal -->
   <main class="container my-auto py-5">
     <div class="row justify-content-center">
       <div class="col-12 col-md-9 col-lg-7 col-xl-6">
@@ -394,7 +325,8 @@ function criaFormularioEdicaoPostagem($titulo, $ano, $estudio, $plataforma, $sta
             </div>
 
             <form method="POST" action="editar-postagem.php" enctype="multipart/form-data">
-              <!-- Título do Jogo -->
+              <input type="hidden" name="id" value="' . $id . '" />
+
               <div class="mb-3">
                 <label for="titulo_jogo" class="form-label small text-dark fw-semibold">Título do Jogo</label>
                 <div class="input-group">
@@ -404,7 +336,8 @@ function criaFormularioEdicaoPostagem($titulo, $ano, $estudio, $plataforma, $sta
                   <input
                     type="text"
                     id="titulo_jogo"
-                    name="'.$titulo.'"
+                    name="titulo_jogo"
+                    value="' . $titulo . '"
                     class="form-control bg-white text-dark border-secondary-subtle"
                     placeholder="Ex: Grand Theft Auto VI"
                     required
@@ -412,7 +345,6 @@ function criaFormularioEdicaoPostagem($titulo, $ano, $estudio, $plataforma, $sta
                 </div>
               </div>
 
-              <!-- Ano e Estúdio -->
               <div class="row g-3 mb-3">
                 <div class="col-12 col-sm-4">
                   <label for="ano" class="form-label small text-dark fw-semibold">Ano</label>
@@ -423,7 +355,8 @@ function criaFormularioEdicaoPostagem($titulo, $ano, $estudio, $plataforma, $sta
                     <input
                       type="number"
                       id="ano"
-                      name="'.$ano.'"
+                      name="ano"
+                      value="' . $ano . '"
                       min="1950"
                       max="2100"
                       class="form-control bg-white text-dark border-secondary-subtle"
@@ -442,7 +375,8 @@ function criaFormularioEdicaoPostagem($titulo, $ano, $estudio, $plataforma, $sta
                     <input
                       type="text"
                       id="estudio"
-                      name="'.$estudio.'"
+                      name="estudio"
+                      value="' . $estudio . '"
                       class="form-control bg-white text-dark border-secondary-subtle"
                       placeholder="Ex: Rockstar Games"
                       required
@@ -451,7 +385,6 @@ function criaFormularioEdicaoPostagem($titulo, $ano, $estudio, $plataforma, $sta
                 </div>
               </div>
 
-              <!-- Plataforma, Status e Nota -->
               <div class="row g-3 mb-3">
                 <div class="col-12 col-sm-5">
                   <label for="plataforma" class="form-label small text-dark fw-semibold">Plataforma</label>
@@ -461,17 +394,17 @@ function criaFormularioEdicaoPostagem($titulo, $ano, $estudio, $plataforma, $sta
                     </span>
                     <select
                       id="plataforma"
-                      name="'.$plataforma.'"
+                      name="plataforma"
                       class="form-select bg-white text-dark border-secondary-subtle"
                       required
                     >
-                      <option value="" selected disabled>Selecione...</option>
-                      <option value="PC">PC</option>
-                      <option value="PlayStation 5">PlayStation 5</option>
-                      <option value="PlayStation 4">PlayStation 4</option>
-                      <option value="Xbox Series X|S">Xbox Series X|S</option>
-                      <option value="Nintendo Switch">Nintendo Switch</option>
-                      <option value="Mobile">Mobile</option>
+                      <option value="">Selecione...</option>
+                      <option value="PC"' . ($plataforma === 'PC' ? ' selected' : '') . '>PC</option>
+                      <option value="PlayStation 5"' . ($plataforma === 'PlayStation 5' ? ' selected' : '') . '>PlayStation 5</option>
+                      <option value="PlayStation 4"' . ($plataforma === 'PlayStation 4' ? ' selected' : '') . '>PlayStation 4</option>
+                      <option value="Xbox Series X|S"' . ($plataforma === 'Xbox Series X|S' ? ' selected' : '') . '>Xbox Series X|S</option>
+                      <option value="Nintendo Switch"' . ($plataforma === 'Nintendo Switch' ? ' selected' : '') . '>Nintendo Switch</option>
+                      <option value="Mobile"' . ($plataforma === 'Mobile' ? ' selected' : '') . '>Mobile</option>
                     </select>
                   </div>
                 </div>
@@ -484,16 +417,16 @@ function criaFormularioEdicaoPostagem($titulo, $ano, $estudio, $plataforma, $sta
                     </span>
                     <select
                       id="status"
-                      name="'.$status.'"
+                      name="status"
                       class="form-select bg-white text-dark border-secondary-subtle"
                       required
                     >
-                      <option value="" selected disabled>Selecione...</option>
-                      <option value="Jogando">Jogando</option>
-                      <option value="Zerado">Zerado</option>
-                      <option value="Na fila">Na fila</option>
-                      <option value="Pausado">Pausado</option>
-                      <option value="Dropado">Dropado</option>
+                      <option value="">Selecione...</option>
+                      <option value="Jogando"' . ($status === 'Jogando' ? ' selected' : '') . '>Jogando</option>
+                      <option value="Zerado"' . ($status === 'Zerado' ? ' selected' : '') . '>Zerado</option>
+                      <option value="Na fila"' . ($status === 'Na fila' ? ' selected' : '') . '>Na fila</option>
+                      <option value="Pausado"' . ($status === 'Pausado' ? ' selected' : '') . '>Pausado</option>
+                      <option value="Dropado"' . ($status === 'Dropado' ? ' selected' : '') . '>Dropado</option>
                     </select>
                   </div>
                 </div>
@@ -507,7 +440,8 @@ function criaFormularioEdicaoPostagem($titulo, $ano, $estudio, $plataforma, $sta
                     <input
                       type="number"
                       id="nota"
-                      name="'.$nota.'"
+                      name="nota"
+                      value="' . $nota . '"
                       step="0.1"
                       min="0"
                       max="10"
@@ -519,25 +453,6 @@ function criaFormularioEdicaoPostagem($titulo, $ano, $estudio, $plataforma, $sta
                 </div>
               </div>
 
-              <!-- Imagem de Capa -->
-              <div class="mb-3">
-                <label for="imagem" class="form-label small text-dark fw-semibold">Imagem de Capa</label>
-                <div class="input-group">
-                  <span class="input-group-text bg-light border-secondary-subtle text-dark">
-                    <i class="bi bi-image"></i>
-                  </span>
-                  <input
-                    type="file"
-                    id="imagem"
-                    name="'.$imagem.'"
-                    accept="image/*"
-                    class="form-control bg-white text-dark border-secondary-subtle"
-                    required
-                  />
-                </div>
-              </div>
-
-              <!-- ID do Usuário -->
               <div class="mb-3">
                 <label for="ID_Usuario" class="form-label small text-dark fw-semibold">ID do Usuário</label>
                 <div class="input-group">
@@ -547,7 +462,8 @@ function criaFormularioEdicaoPostagem($titulo, $ano, $estudio, $plataforma, $sta
                   <input
                     type="number"
                     id="ID_Usuario"
-                    name="'.$ID_Usuario.'"
+                    name="ID_Usuario"
+                    value="' . $ID_Usuario . '"
                     class="form-control bg-white text-dark border-secondary-subtle"
                     placeholder="Ex: 1"
                     required
@@ -555,20 +471,18 @@ function criaFormularioEdicaoPostagem($titulo, $ano, $estudio, $plataforma, $sta
                 </div>
               </div>
 
-              <!-- Anotações -->
               <div class="mb-4">
                 <label for="anotacoes" class="form-label small text-dark fw-semibold">Anotações</label>
                 <textarea
                   id="anotacoes"
-                  name="'.$anotacoes.'"
+                  name="anotacoes"
                   rows="4"
                   class="form-control bg-white text-dark border-secondary-subtle"
                   placeholder="Escreva suas impressões, progresso, dicas ou detalhes do jogo..."
                   required
-                ></textarea>
+                >' . $anotacoes . '</textarea>
               </div>
 
-              <!-- Botões -->
               <div class="d-grid gap-2">
                 <button type="submit" class="btn btn-primary fw-semibold py-2">
                   Salvar Alterações <i class="bi bi-check-lg ms-1"></i>
@@ -588,3 +502,6 @@ function criaFormularioEdicaoPostagem($titulo, $ano, $estudio, $plataforma, $sta
 </body>
 </html>';
 }
+?>
+
+
