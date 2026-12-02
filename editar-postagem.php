@@ -17,6 +17,11 @@ $nota = @$_POST['nota'];
 $anotacoes = @$_POST['anotacoes'];
 $ID_Usuario = @$_SESSION['id'];
 
-echo criaFormularioEdicaoPostagem($titulo, $ano, $estudio, $plataforma, $status, $nota, $anotacoes, $ID_Usuario, $conn);
+if(criaFormularioEdicaoPostagem($titulo, $ano, $estudio, $plataforma, $status, $nota, $anotacoes, $ID_Usuario, $conn)) {
+    header("Location: listar-postagens.php?tipo=1&mensagem=Edição realizada com sucesso");
+} else {
+    header("Location: editar-postagem.php?tipo=0&mensagem=Erro ao editar postagem");
+}
 
+mysqli_close($conn);
 ?>

@@ -338,7 +338,7 @@ function criaFormularioEdicaoPostagem($id, $titulo, $ano, $estudio, $plataforma,
                     type="text"
                     id="titulo_jogo"
                     name="titulo_jogo"
-                    value="' . $titulo . '"
+                    value="'.$titulo.'"
                     class="form-control bg-white text-dark border-secondary-subtle"
                     placeholder="Ex: Grand Theft Auto VI"
                     required
@@ -357,7 +357,7 @@ function criaFormularioEdicaoPostagem($id, $titulo, $ano, $estudio, $plataforma,
                       type="number"
                       id="ano"
                       name="ano"
-                      value="' . $ano . '"
+                      value="'.$ano.'"
                       min="1950"
                       max="2100"
                       class="form-control bg-white text-dark border-secondary-subtle"
@@ -377,7 +377,7 @@ function criaFormularioEdicaoPostagem($id, $titulo, $ano, $estudio, $plataforma,
                       type="text"
                       id="estudio"
                       name="estudio"
-                      value="' . $estudio . '"
+                      value="'.$estudio.'"
                       class="form-control bg-white text-dark border-secondary-subtle"
                       placeholder="Ex: Rockstar Games"
                       required
@@ -442,7 +442,7 @@ function criaFormularioEdicaoPostagem($id, $titulo, $ano, $estudio, $plataforma,
                       type="number"
                       id="nota"
                       name="nota"
-                      value="' . $nota . '"
+                      value="'.$nota.'"
                       step="0.1"
                       min="0"
                       max="10"
@@ -464,7 +464,7 @@ function criaFormularioEdicaoPostagem($id, $titulo, $ano, $estudio, $plataforma,
                     type="number"
                     id="ID_Usuario"
                     name="ID_Usuario"
-                    value="' . $ID_Usuario . '"
+                    value="'.$ID_Usuario.'"
                     class="form-control bg-white text-dark border-secondary-subtle"
                     placeholder="Ex: 1"
                     required
@@ -481,7 +481,7 @@ function criaFormularioEdicaoPostagem($id, $titulo, $ano, $estudio, $plataforma,
                   class="form-control bg-white text-dark border-secondary-subtle"
                   placeholder="Escreva suas impressões, progresso, dicas ou detalhes do jogo..."
                   required
-                >' . $anotacoes . '</textarea>
+                >'.$anotacoes.'</textarea>
               </div>
 
               <div class="d-grid gap-2">
