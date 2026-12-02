@@ -2,7 +2,8 @@
 include('conexao.php');
 
 function cadastrarPostagem($titulo, $ano, $estudio, $plataforma, $status, $nota, $anotacoes, $ID_Usuario, $conn) {
-    $sql = "INSERT INTO `acervo_usuario` (`ID`, `titulo_jogo`, `ano`, `estudio`, `plataforma`, `status`, `nota`, `anotacoes`, `ID_Usuario`) VALUES (NULL, '$titulo', '$ano', '$estudio', '$plataforma', '$status', '$nota', '$imagem', '$anotacoes', '$ID_Usuario');";
+    $sql = "INSERT INTO `acervo_usuario` (`ID`, `titulo_jogo`, `ano`, `estudio`, `plataforma`, `status`, `nota`, `anotacoes`, `ID_Usuario`) 
+            VALUES (NULL, '$titulo', '$ano', '$estudio', '$plataforma', '$status', '$nota', '$anotacoes', '$ID_Usuario');";
 
     $resultado = mysqli_query($conn, $sql);
 
@@ -109,7 +110,7 @@ function criaFormularioPostagem() {
               <p class="small text-secondary mb-0">Adicione um novo jogo ao seu acervo no GameVault</p>
             </div>
 
-            <form method="POST" action="cadastrar-postagem.php" enctype="multipart/form-data">
+            <form method="POST" action="inserir-postagem.php">
               <div class="mb-3">
                 <label for="titulo_jogo" class="form-label small text-dark fw-semibold">Título do Jogo</label>
                 <div class="input-group">
@@ -262,7 +263,7 @@ function criaFormularioPostagem() {
               </div>
 
               <div class="d-grid gap-2">
-                <button href="listar-postagens.php" type="submit" class="btn btn-primary fw-semibold py-2">
+                <button type="submit" class="btn btn-primary fw-semibold py-2">
                   Publicar Postagem <i class="bi bi-check-lg ms-1"></i>
                 </button>
                 <a href="perfil.php" class="btn btn-outline-secondary text-dark btn-sm py-2">
@@ -324,7 +325,7 @@ function criaFormularioEdicaoPostagem($id, $titulo, $ano, $estudio, $plataforma,
               <p class="small text-secondary mb-0">Atualize os dados do jogo no seu acervo no GameVault</p>
             </div>
 
-            <form method="POST" action="editar-postagem.php" enctype="multipart/form-data">
+            <form method="POST" action="editar-postagem.php">
               <input type="hidden" name="id" value="' . $id . '" />
 
               <div class="mb-3">
@@ -503,5 +504,3 @@ function criaFormularioEdicaoPostagem($id, $titulo, $ano, $estudio, $plataforma,
 </html>';
 }
 ?>
-
-

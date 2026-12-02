@@ -1,27 +1,21 @@
 <?php
-session_start();
-require("config.php");
-require("conexao.php");
-require("config-postagem.php");
+include('config-postagem.php'); // ajuste para o nome exato do seu arquivo de funções
 
-$logado = @$_SESSION["logado"];
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $titulo     = $_POST['titulo_jogo'];
+    $ano        = $_POST['ano'];
+    $estudio    = $_POST['estudio'];
+    $plataforma = $_POST['plataforma'];
+    $status     = $_POST['status'];
+    $nota       = $_POST['nota'];
+    $anotacoes  = $_POST['anotacoes'];
+    $ID_Usuario = $_POST['ID_Usuario'];
 
-paginaRestrita($logado, "login.php", "Necessário ter acesso para cadastrar postagem.");
-
-$titulo = @$_POST['titulo'];
-$ano = @$_POST['ano'];
-$estudio = @$_POST['estudio'];
-$plataforma = @$_POST['plataforma'];
-$status = @$_POST['status'];
-$nota = @$_POST['nota'];
-$anotacoes = @$_POST['anotacoes'];
-$ID_Usuario = @$_SESSION['id'];
-
-if (cadastrarPostagem($titulo, $ano, $estudio, $plataforma, $status, $nota, $anotacoes, $ID_Usuario, $conn)) {
-    header("Location: listar-postagens.php?tipo=1&mensagem=Postagem cadastrada com sucesso");
-} else {
-    header("Location: cadastrar-postagem.php?tipo=0&mensagem=Erro no cadastro da postagem: " . mysqli_error($conn));
+    if (cadastrarPostagem($titulo, $ano, $estudio, $plataforma, $status, $nota, $anotacoes, $ID_Usuario, $conn)) {
+        header("Location: listar-postagens.php");
+        exit;
+    } else {
+        echo "Erro ao cadastrar postagem: " . mysqli_error($conn);
+    }
 }
-
-mysqli_close($conn);
 ?>
